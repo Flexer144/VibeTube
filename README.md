@@ -118,4 +118,8 @@ Run `npm run build` then `npm run preview` to inspect the static build. For Verc
 
 ## Participation and licensing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and the [release roadmap](ROADMAP.md). Project licensing is pending maintainer approval. Public visibility alone does not grant permission to redistribute the code or artwork. See [third-party review](docs/dependencies.md) for attribution and outstanding asset checks.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and the [release roadmap](ROADMAP.md).
+
+## License
+
+Copyright (c) 2026 Nikita Lopata. Original VibeTube source code owned by Nikita Lopata is available under the [MIT License](LICENSE). Third-party libraries, fonts and icons retain their own licenses. This grant excludes third-party branding and user-uploaded content. See the [asset and dependency inventory](docs/dependencies.md) and the generated `dist/THIRD_PARTY_NOTICES.txt`.

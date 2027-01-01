@@ -16,4 +16,4 @@ The build writes installed runtime package license files to `dist/THIRD_PARTY_NO
 
 The current tree uses Lucide components in place of legacy raster icons, an original vector mark, and a Canvas 2D pointer trail. The sample footage and poster frames are procedural gradients. Recreate them with `sh scripts/media.sh` from the application directory using FFmpeg with libvpx. No external video sources are used.
 
-Older revisions contain legacy media with unconfirmed provenance. Use the reviewed tree when packaging a release. The project's future source license will not relicense third-party software, fonts, branding or user uploads.
+Older revisions contain legacy media with unconfirmed provenance. Use the reviewed tree when packaging a release. The [MIT license for original source code](../LICENSE) does not relicense third-party software, fonts, branding or user uploads.

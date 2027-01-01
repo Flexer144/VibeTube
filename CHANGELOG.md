@@ -4,6 +4,8 @@
 
 ### Added
 
+- MIT license for original VibeTube source code owned by Nikita Lopata.
+
 - A standalone guest experience at `/demo` with in-memory interactions.
 - Browser tests for the demo and two-account workflows on local Supabase.
 

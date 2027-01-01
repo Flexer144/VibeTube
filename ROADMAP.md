@@ -9,7 +9,7 @@
 
 ## Before the first stable release
 
-- [ ] Confirm copyright and redistribution terms for all media and artwork. Publish an approved project license and preserve dependency notices.
+- [x] Replace unverified assets, publish the approved MIT license for original code and preserve dependency notices.
 - [ ] Compare the local schema to a sanitized export of the hosted schema. Test migrations, rollback and restores in staging.
 - [ ] Validate file ownership, upload limits, admin moderation and Realtime delivery with separate local accounts.
 - [ ] Test assistant availability and provider errors with a mock provider. Document user consent and cost controls before enabling it.
