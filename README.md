@@ -80,12 +80,12 @@ The client expects public buckets named `videos`, `thumbnails` and `avatar`. Upl
 
 ### Optional assistant
 
-The core video workflows do not require OpenRouter. The compact local stack omits this service. To enable it in an authorized staging project, apply the [quota migration](VibeTube/supabase/migrations/20261026120000_reserve_ai_request.sql) first. Configure `OPENROUTER_API_KEY` and optionally `AI_MODEL` as function secrets in Supabase. Deploy `vibetube-ai` with JWT verification enabled. Supabase supplies the server-side project credentials. Never put provider credentials in Vite.
+The production function remains unchanged. The quota upgrade and matching function under `local/pending/` are staged for separate approval. The core video workflows do not require OpenRouter. The compact local stack omits this service. To enable it in an authorized staging project, apply the [quota migration](VibeTube/local/pending/20261026120000_reserve_ai_request.sql) first. Configure `OPENROUTER_API_KEY` and optionally `AI_MODEL` as function secrets in Supabase. Deploy the matching staged `vibetube-ai` from `local/pending/` with JWT verification enabled. Supabase supplies the server-side project credentials. Never put provider credentials in Vite.
 
 Each account can reserve up to five requests per minute and 100 per rolling day. A failed upstream request still consumes a reservation. The function sends the question, up to ten prior messages and metadata for up to 100 recent accessible videos to OpenRouter. Review [security and privacy considerations](SECURITY.md) before enabling it.
 
 ```sh
-cd supabase/functions/vibetube-ai
+cd local/pending/vibetube-ai
 deno check --frozen --node-modules-dir=none index.ts
 ```
 

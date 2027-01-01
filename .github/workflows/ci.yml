@@ -40,7 +40,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: cd supabase/functions/vibetube-ai && deno check --frozen --node-modules-dir=none index.ts
+      - run: cd local/pending/vibetube-ai && deno check --frozen --node-modules-dir=none index.ts
 
   local-supabase:
     runs-on: ubuntu-latest

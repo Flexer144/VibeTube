@@ -446,7 +446,6 @@ export type Database = {
       }
     }
     Functions: {
-      reserve_ai_request: { Args: { requester: string }; Returns: string }
       increment_views: { Args: { video_id: string }; Returns: undefined }
       is_admin: { Args: never; Returns: boolean }
     }

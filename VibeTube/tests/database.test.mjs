@@ -24,7 +24,7 @@ test('local baseline and migrations', async t => {
     create publication supabase_realtime;
   `)
   const dir = 'supabase/migrations/'
-  for (const file of ['local/baseline.sql', ...readdirSync(dir).filter(f => f.endsWith('.sql')).sort().map(f => dir+f), "local/grants.sql"]) {
+  for (const file of ['local/baseline.sql', ...readdirSync(dir).filter(f => f.endsWith('.sql')).sort().map(f => dir+f), "local/pending/20261026120000_reserve_ai_request.sql", "local/grants.sql"]) {
     await db.exec(readFileSync(file,'utf8'))
   }
   const viewer = '00000000-0000-4000-8000-000000000001'

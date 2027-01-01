@@ -17,7 +17,7 @@
 
 - Standardized the app on npm and Node 24, updated dependencies and included third-party notices in the production build.
 - Replaced the cursor module with a Canvas trail, bundled the font locally and replaced legacy media with generated clips and licensed icons. Restricted assistant navigation to internal video links and disabled remote Markdown images.
-- Reserved assistant quota in one PostgreSQL transaction and restricted video context to the caller's access. Apply the reservation migration before deploying the function.
+- Staged a separate assistant update that reserves quota in one PostgreSQL transaction and restricts video context to the caller's access. Apply the reservation migration before deploying the function.
 
 ### Fixed
 
