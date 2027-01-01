@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 const origin = 'http://127.0.0.1:5173'
@@ -41,10 +42,9 @@ async function signup() {
     await p.getByPlaceholder(name,{exact:true}).fill(value)
   await p.locator('[type=submit]').click()
   await p.waitForURL(origin+'/')
-  return {p,password}
+  return {p,password,username}
 }
-async function flows() {
-  const {p:author,password} = await signup()
+async function upload(author) {
   await author.goto(origin+'/upload')
   await author.locator('.pu-input').fill('Motion study')
   await author.locator('.pu-textarea').fill('Synthetic clip')
@@ -58,7 +58,11 @@ async function flows() {
   await author.getByText('Опубликовать',{exact:true}).click()
   await author.locator('.success-title').waitFor()
   console.log('Signup and binary upload passed')
-  const {p} = await signup()
+}
+async function flows() {
+  const {p:author,password,username:creator} = await signup()
+  await upload(author)
+  const {p,username} = await signup()
   await p.locator('.search-input').first().fill('Motion')
   await p.locator('.search-input').first().press('Enter')
   await p.locator('.search-card-link').first().click()
@@ -84,6 +88,31 @@ async function flows() {
   await author.locator('.modal-btn.delete').click()
   await author.locator('.delete-video-btn-overlay').waitFor({state:'detached'})
   console.log('Author removal passed')
+
+  // Only the disposable container started by local/start.sh is addressed.
+  const sql = query => execFileSync('docker', ['exec','supabase_db_vibetube-local',
+    'psql','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-Atc',query],
+    {encoding:'utf8'}).trim()
+  await p.goto(origin+'/admin')
+  await p.getByText('У вас нет прав доступа к этой странице').waitFor()
+  await upload(author)
+  assert.match(username,/^test_[0-9a-f]{8}$/)
+  assert.match(creator,/^test_[0-9a-f]{8}$/)
+  assert.equal(sql(`update public.profiles set role='admin' where username='${username}'`),'UPDATE 1')
+  await p.reload()
+  await p.locator('.admin-search input').fill(creator)
+  await p.locator('.admin-user-card').filter({hasText:creator}).click()
+  const card = p.locator('.admin-video-card').filter({hasText:'Motion study'})
+  await card.hover()
+  p.once('dialog', dialog=>dialog.dismiss())
+  await card.locator('.delete-video-btn').click()
+  await card.waitFor()
+  p.once('dialog', dialog=>dialog.accept())
+  await card.locator('.delete-video-btn').click()
+  await card.waitFor({state:'detached'})
+  assert.equal(sql(`select count(*) from public.notifications n join public.profiles p on n.user_id=p.id where p.username='${creator}' and n.message like '%Motion study%'`),'1')
+  assert.equal(sql(`select count(*) from public.videos where title='Motion study'`),'0')
+  console.log('Admin route, user search, cancellation, moderation and notification passed')
 }
 try {
   await demo()

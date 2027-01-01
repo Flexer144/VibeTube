@@ -65,6 +65,7 @@ jobs:
             exit 1
           }
       - run: node tests/stack.mjs
+      - run: sh tests/restore.sh
       - run: npx playwright install --with-deps chromium
       - name: Test the browser with local Auth, Storage and Realtime
         run: |
