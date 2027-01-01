@@ -37,7 +37,7 @@ npm ci
 npm run check
 ```
 
-The check runs ESLint, TypeScript, Node tests and a production build. It works without a Supabase account. Database tests run the SQL in an isolated PGlite instance with minimal stand-ins for Supabase roles and schemas.
+When reviewing a development branch, switch to that branch before running the install. The check runs ESLint, TypeScript, Node tests and a production build. It works without a Supabase account. Database tests run the SQL in an isolated PGlite instance with minimal stand-ins for Supabase roles and schemas.
 
 ### Start a fresh local backend
 
@@ -46,7 +46,7 @@ npm run db:start
 cp .env.example .env.local
 ```
 
-The bootstrap creates a separate ignored `.local-stack/` workspace. It copies a reconstructed [local schema](VibeTube/local/baseline.sql), applies the versioned migrations on first initialization and seeds four genres. It excludes Studio, analytics, mail delivery and the Edge runtime to reduce resource use. This path is experimental pending a complete Docker smoke test. Never apply the local baseline or local grants to an existing project.
+The bootstrap creates a separate ignored `.local-stack/` workspace. It copies a reconstructed [local schema](VibeTube/local/baseline.sql), applies the versioned migrations on first initialization and seeds four genres. It excludes Studio, analytics, mail delivery and the Edge runtime to reduce resource use. The [Docker integration check](https://github.com/Flexer144/VibeTube/actions/runs/53194609424) starts this stack on a clean runner and exercises Auth, profiles, publishing, genre search, view counts and deletion through the API. It uses a placeholder video URL. Uploads and playback still need separate testing. Never apply the local baseline or local grants to an existing project.
 
 1. Copy the local API URL and **publishable** or legacy **anon** key from the CLI output into `.env.local`. Recover the values with `npx supabase status --workdir .local-stack` if needed.
 2. Set `VITE_SUPABASE_URL` to the project origin, usually `http://127.0.0.1:54321`. Set `VITE_SUPABASE_ANON_KEY` to the public key. Every Vite variable is visible to the browser. Never enter a secret or service-role key.

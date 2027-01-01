@@ -4,7 +4,7 @@
 
 - [x] Add an empty local database baseline and execute the migration chain in PostgreSQL tests.
 - [x] Exercise browser utilities and database permissions without production credentials.
-- [ ] Verify a clean Docker setup on a second machine and document platform-specific issues.
+- [x] Exercise Auth and PostgREST on a clean Docker runner and document local disk requirements.
 - [ ] Add browser automation for signup, upload, playback, search, comments and removal using a generated test clip.
 
 ## Before the first stable release
