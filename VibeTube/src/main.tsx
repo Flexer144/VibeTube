@@ -1,16 +1,9 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './app/App.tsx'
-import { AuthProvider } from './app/providers/AuthProvider.tsx'
-import { ToastProvider } from './shared/ui/Toast/ToastProvider.tsx'
+import '@fontsource/staatliches/latin-400.css'
 import './styles/GeneralStyle.css'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <AuthProvider>
-      <ToastProvider>
-        <App />
-      </ToastProvider>
-    </AuthProvider>
-  </StrictMode>,
-)
+// Separate entry point. The demo never imports the production Supabase client.
+if (/^\/demo\/?$/.test(location.pathname)) {
+  void import('./demo')
+} else {
+  void import('./authenticated')
+}

@@ -1,3 +1,4 @@
+import { UserRound, Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
 import { useState, useMemo, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../../shared/lib/supabase";
@@ -8,11 +9,11 @@ import { useTubesCursor } from "../../shared/lib/useTubesCursor";
 import "../../styles/pageLogin.css"; // общие стили auth-страниц: фон, курсор, кнопка
 import "../../styles/pageRegister.css";
 
-import eye from "../../assets/icon/eye.png";
-import eyeHide from "../../assets/icon/eyeHide.png";
-import emailImg from "../../assets/icon/email.png";
-import userImg from "../../assets/icon/userIcon.png";
-import passwordImg from "../../assets/icon/passwordIcon.png";
+
+
+
+
+
 
 export default function Register() {
   // --- Реф для 3D курсора ---
@@ -181,7 +182,7 @@ export default function Register() {
               onBlur={handleUsernameBlur}
             />
             <button disabled={true} type="button" className="email-toggle" style={{cursor:'default'}}>
-               <img src={userImg} alt="user" className="toggle-icon" />
+               <UserRound className="toggle-icon" aria-hidden="true" />
             </button>
           </div>
           {/* Используем универсальный класс error-message-login для всех ошибок */}
@@ -204,7 +205,7 @@ export default function Register() {
               onBlur={() => setEmailTouched(true)}
             />
             <button disabled={true} type="button" className="email-toggle">
-              <img src={emailImg} alt="email" className="toggle-icon" />
+              <Mail className="toggle-icon" aria-hidden="true" />
             </button>
           </div>
           {emailTouched && !isEmailValid && (
@@ -224,10 +225,10 @@ export default function Register() {
             />
             <button 
               type="button" 
-              className="password-toggle"
+              className="password-toggle" aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
               onClick={() => setShowPassword(!showPassword)}
             >
-              <img src={showPassword ? eyeHide : eye} alt="toggle" className="toggle-icon" />
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
           </div>
           {passwordTouched && !isPasswordValid && (
@@ -250,7 +251,7 @@ export default function Register() {
               type="button" 
               className="email-toggle" /* Заменил на email-toggle, чтобы убрать pointer cursor для некликабельной иконки */
             >
-              <img src={passwordImg} alt="toggle" className="toggle-icon" />
+              <LockKeyhole className="toggle-icon" aria-hidden="true" />
             </button>
           </div>
           {confirmPasswordTouched && !isPasswordsMatch && (

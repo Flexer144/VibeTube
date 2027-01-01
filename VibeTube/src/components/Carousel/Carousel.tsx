@@ -1,6 +1,7 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
-import ArrowLeft from '/ArrowLeft.png'
-import ArrowRight from '/ArrowRight.png'
+
+
 
 export default function Carousel({ children, text }: { children: React.ReactNode, text: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -66,14 +67,14 @@ const [canScrollRight, setCanScrollRight] = useState(true);
             onClick={() => scroll("left")}
             disabled={!canScrollLeft}
           >
-            <img src={ArrowLeft} alt="<" />
+            <ChevronLeft className="toggle-icon" aria-hidden="true" />
           </button>
           <button 
             className="carousel-btn" 
             onClick={() => scroll("right")}
             disabled={!canScrollRight}
           >
-            <img src={ArrowRight} alt=">" />
+            <ChevronRight className="toggle-icon" aria-hidden="true" />
           </button>
         </div>
       </div>

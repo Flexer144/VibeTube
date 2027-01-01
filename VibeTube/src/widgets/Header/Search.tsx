@@ -1,10 +1,11 @@
+import { Tag, Video } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../shared/lib/supabase";
 import { ArrowLeft, SearchIcon } from "lucide-react";
 import './SearchStyle.css'
-import GengreIcon from '/GengreIcon.png'
-import videoIcon from '/videoIcon.png'
+
+
 import { escapeLike } from "../../shared/lib/escapeLike";
 
 type Suggestion = { id: string; title: string; type: 'video' | 'genre' };
@@ -133,7 +134,7 @@ export default function Search({
               className="search-suggestion"
             >
               <div className="search-suggestion-icon-container">
-                <img className="search-suggestion-icon" src={item.type === 'genre' ? GengreIcon : videoIcon} alt="" />
+                {item.type === 'genre' ? <Tag size={18} /> : <Video size={18} />}
                 {item.title}
               </div>
             </li>

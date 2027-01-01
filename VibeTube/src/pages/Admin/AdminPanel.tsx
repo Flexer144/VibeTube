@@ -174,7 +174,7 @@ export default function AdminPanel() {
                     <div key={video.id} className="admin-video-card">
                         <div className="video-thumbnail">
                             {/* Замени preview_url на thumbnail_url */}
-                            <img src={video.thumbnail_url || "https://via.placeholder.com/300x170"} alt="preview" />
+                            <img src={video.thumbnail_url || "/mark.svg"} alt="preview" />
                             <div className="video-overlay">
                             <button 
                                 className="delete-video-btn"
