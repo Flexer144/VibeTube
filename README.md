@@ -2,9 +2,24 @@
 
 VibeTube is a Russian-language video-sharing app built with React, TypeScript and Supabase. Creators can publish a video with a thumbnail and genres. Viewers can search by title, channel or genre, follow creators and join threaded discussions.
 
-[Hosted sign-in](https://vibe-tube-five.vercel.app/login) · [Local development](#local-development) · [Architecture](#architecture) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
+[Guest demo](#guest-demo) · [Local development](#local-development) · [Architecture](#architecture) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
-**Development status** — Pre-release. The hosted app requires an account. There is no shared demo password. Use a disposable local instance for testing.
+**Development status** — Pre-release. The guest demo works without an account. Connected features require a running Supabase instance. Hosted service availability is unverified.
+
+## Guest demo
+
+![Gallery of three procedurally generated clips](docs/demo.png)
+
+With Node 24, run the following from the repository root on this branch.
+
+```sh
+npm run setup
+npm run dev
+```
+
+Open [localhost:5173/demo](http://localhost:5173/demo) directly. No environment file, Supabase instance or shared credentials are needed. Search for **Орбита**, play a clip, like it, subscribe or leave a temporary comment. Reload to clear everything. The demo has its own entry point, uses bundled media and never imports the authenticated client. Uploads and moderation are only available in the connected app.
+
+To exercise the demo with a running dev server at 127.0.0.1:5173, run `npx playwright install chromium` and `node tests/browser.mjs` inside the nested application directory. CI runs the extended test with two disposable accounts against a local Supabase stack.
 
 ![VibeTube desktop upload wizard with title, description and genre fields](docs/upload.png)
 
@@ -46,7 +61,7 @@ npm run db:start
 cp .env.example .env.local
 ```
 
-The bootstrap creates a separate ignored `.local-stack/` workspace. It copies a reconstructed [local schema](VibeTube/local/baseline.sql), applies the versioned migrations on first initialization and seeds four genres. It excludes Studio, analytics, mail delivery and the Edge runtime to reduce resource use. The [Docker integration check](https://github.com/Flexer144/VibeTube/actions/runs/53194609424) starts this stack on a clean runner and exercises Auth, profiles, publishing, genre search, view counts and deletion through the API. It uses a placeholder video URL. Uploads and playback still need separate testing. Never apply the local baseline or local grants to an existing project.
+The bootstrap creates a separate ignored `.local-stack/` workspace. It copies a reconstructed [local schema](VibeTube/local/baseline.sql), applies the versioned migrations on first initialization and seeds four genres. It excludes Studio, analytics, mail delivery and the Edge runtime to reduce resource use. The [Docker integration check](https://github.com/Flexer144/VibeTube/actions/runs/53195814273) starts this stack on a clean runner and exercises Auth, profiles, publishing, genre search, view counts and deletion through the API. The API test uses a placeholder video URL. The browser test uploads a real WebM clip and cover, checks playback, subscriptions, likes and comments from a second account, then removes the video as its author. Never apply the local baseline or local grants to an existing project.
 
 1. Copy the local API URL and **publishable** or legacy **anon** key from the CLI output into `.env.local`. Recover the values with `npx supabase status --workdir .local-stack` if needed.
 2. Set `VITE_SUPABASE_URL` to the project origin, usually `http://127.0.0.1:54321`. Set `VITE_SUPABASE_ANON_KEY` to the public key. Every Vite variable is visible to the browser. Never enter a secret or service-role key.
