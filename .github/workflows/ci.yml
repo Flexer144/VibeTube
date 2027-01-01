@@ -1,0 +1,80 @@
+name: CI
+on:
+  push:
+    branches: [main, preparation/oss]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: VibeTube
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: VibeTube/package-lock.json
+      - run: npm ci --no-audit
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: http://127.0.0.1:54321
+          VITE_SUPABASE_ANON_KEY: local-placeholder
+      - run: npm audit --audit-level=high
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: cd local/pending/vibetube-ai && deno check --frozen --node-modules-dir=none index.ts
+
+  local-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: VibeTube
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: VibeTube/package-lock.json
+      - run: npm ci --no-audit
+      - name: Start disposable Supabase
+        run: |
+          npm run db:start > "$RUNNER_TEMP/stack.log" 2>&1 || {
+            grep -Ei 'error|failed|fatal' "$RUNNER_TEMP/stack.log" | tail -15
+            exit 1
+          }
+      - run: node tests/stack.mjs
+      - run: sh tests/restore.sh
+      - run: npx playwright install --with-deps chromium
+      - name: Test the browser with local Auth, Storage and Realtime
+        run: |
+          export VITE_SUPABASE_URL=http://127.0.0.1:54321
+          export VITE_SUPABASE_ANON_KEY="$(node_modules/.bin/supabase status --workdir .local-stack -o env | sed -n 's/^ANON_KEY="\(.*\)"$/\1/p')"
+          test -n "$VITE_SUPABASE_ANON_KEY"
+          npm run build
+          npm run preview -- --host 127.0.0.1 --port 5173 --strictPort &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5173/ >/dev/null
+          node tests/browser.mjs --stack
+      - if: always()
+        run: npm run db:stop

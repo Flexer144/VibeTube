@@ -1,6 +1,11 @@
 {
-  "dependencies": {
-    "react-router-dom": "^7.12.0",
-    "supabase": "^2.72.8"
+  "name": "vibetube-repository",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix VibeTube",
+    "dev": "npm --prefix VibeTube run dev",
+    "check": "npm --prefix VibeTube run check",
+    "build": "npm --prefix VibeTube run build",
+    "test": "npm --prefix VibeTube test"
   }
 }

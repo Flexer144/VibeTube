@@ -6,15 +6,13 @@ import ReactMarkdown, { type Components } from 'react-markdown';
 import { FunctionsHttpError } from '@supabase/supabase-js';
 import { Link } from 'react-router-dom';
 
-// Внутренние ссылки (/video/ID) открываем через роутер — без перезагрузки страницы,
-// внешние — в новой вкладке
+// Model output can only navigate to a video within this app.
 const markdownComponents: Components = {
+  img: () => null,
   a: ({ href = '', children }) =>
-    href.startsWith('/') ? (
-      <Link to={href}>{children}</Link>
-    ) : (
-      <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-    ),
+    /^\/video\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(href)
+      ? <Link to={href}>{children}</Link>
+      : <>{children}</>,
 };
 import './AIChatStyle.css';
 

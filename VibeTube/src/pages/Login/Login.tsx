@@ -1,11 +1,12 @@
+import { Mail, Eye, EyeOff } from "lucide-react";
 import { useState, useMemo, useRef } from "react";
 import { loginUser } from "../../features/auth/login";
 import { Link, useNavigate } from "react-router-dom";
 import { useTubesCursor } from "../../shared/lib/useTubesCursor";
 import '../../styles/pageLogin.css';
-import eye from "../../assets/icon/eye.png"
-import eyeHide from "../../assets/icon/eyeHide.png"
-import emailImg from "../../assets/icon/email.png"
+
+
+
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -93,7 +94,7 @@ export default function Login() {
               onBlur={() => setEmailTouched(true)}
             />
             <button type="button" className="email-toggle">
-              <img src={emailImg} alt="email icon" className="toggle-icon" />
+              <Mail className="toggle-icon" aria-hidden="true" />
             </button>
           </div>
           {emailTouched && !isEmailValid && (
@@ -113,10 +114,10 @@ export default function Login() {
             />
             <button 
               type="button" 
-              className="password-toggle"
+              className="password-toggle" aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
               onClick={() => setShowPassword(!showPassword)}
             >
-              <img src={showPassword ? eyeHide : eye} alt="toggle password" className="toggle-icon" />
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
           </div>
         </div>
@@ -132,6 +133,7 @@ export default function Login() {
         <p className="auth-footer">
           Нет аккаунта? <Link to="/register">Зарегистрируйся!</Link>
         </p>
+        <p className="auth-footer"><a href="/demo">Попробовать без регистрации →</a></p>
       </form>
     </div>
   );

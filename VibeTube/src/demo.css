@@ -1,0 +1,23 @@
+body:has(.demo){margin:0}
+.demo{background:radial-gradient(ellipse at 50% 0,#1d1c39,transparent 65%),#0f0f0f;min-height:100dvh;color:#fafafa;font:16px/1.5 Arial,sans-serif}
+.demo header,.demo label,.demo button,.demo .row,.demo form,.demo b{display:flex;align-items:center;gap:12px}
+.demo header{padding:10px 4%;background:#101010;justify-content:space-between;border-bottom:1px solid #292932}
+.demo strong{font:36px Staatliches,sans-serif}
+.demo span,.demo a{color:#9395ff}
+.demo section{width:min(1120px,91%);margin:auto;padding:30px 0}
+.demo .notice,.demo small{color:#bdbdd1;font-size:14px}
+.demo label,.demo form{background:#17171d;border:1px solid #424250;border-radius:26px;padding:8px 18px;min-width:0;width:min(45%,480px)}
+.demo input{background:transparent;color:inherit;font:inherit;border:0;min-width:0;width:100%}
+.demo .clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:22px}
+.demo button{background:#262631;border:none;color:white;border-radius:24px;padding:11px 16px;cursor:pointer;font:inherit}
+.demo button:hover,.demo button[aria-pressed=true]{background:#5354cf}
+.demo .clips button{display:block;text-align:left;background:none;padding:0}
+.demo .clips img,.demo video{width:100%;border-radius:16px;display:block;aspect-ratio:16/9}
+.demo .clips button:hover img{outline:2px solid #9294ff}
+.demo b{margin:12px 0 2px;font-size:19px}
+.demo small{padding-left:28px}
+.demo video{max-height:54vh;background:#000;margin-top:18px}
+.demo .row{flex-wrap:wrap}
+.demo form{box-sizing:border-box;width:100%;margin-top:24px}
+.demo p{overflow-wrap:anywhere}
+@media(max-width:550px){.demo strong{font-size:25px}.demo section{padding-top:12px}.demo h1{font-size:24px}.demo label{padding:7px;gap:5px}}

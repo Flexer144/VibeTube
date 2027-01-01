@@ -12,3 +12,5 @@ dist/
 # logs & editors
 *.log
 .DS_Store
+
+.local-stack/

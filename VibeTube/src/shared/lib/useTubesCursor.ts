@@ -1,56 +1,48 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, type RefObject } from 'react'
 
-// Версия зафиксирована: модуль грузится с CDN во время работы
-const TUBES_CURSOR_URL = "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js";
-
-type TubesCursorApp = { destroy?: () => void };
-type TubesCursorFactory = (canvas: HTMLCanvasElement, options: object) => TubesCursorApp;
-
-/**
- * 3D-курсор «трубки» на страницах входа и регистрации.
- * Не запускается там, где он не нужен: на тач-устройствах (нет курсора)
- * и при системной настройке «уменьшить движение» — экономит батарею и GPU.
- */
-export function useTubesCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
+// A short luminous trail, drawn locally without a WebGL dependency.
+export function useTubesCursor(ref: RefObject<HTMLCanvasElement | null>) {
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const hasPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!hasPointer || reducedMotion) return;
-
-    let cursorApp: TubesCursorApp | null = null;
-    let isCancelled = false; // компонент мог размонтироваться, пока грузился модуль
-
-    const initCursor = async () => {
-      try {
-        const module: { default: TubesCursorFactory } = await import(/* @vite-ignore */ TUBES_CURSOR_URL);
-        if (isCancelled) return;
-
-        cursorApp = module.default(canvas, {
-          tubes: {
-            colors: ["#6366f1", "#8b5cf6", "#3b82f6"],
-            lights: {
-              intensity: 200,
-              colors: ["#a5b4fc", "#c4b5fd", "#93c5fd", "#ffffff"],
-            },
-          },
-        });
-      } catch (error) {
-        console.warn("Не удалось загрузить 3D-курсор:", error);
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx || !matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return
+    const resize = () => {
+      canvas.width = innerWidth
+      canvas.height = innerHeight
+    }
+    resize()
+    let frame = 0
+    const points: { x:number, y:number, time:number }[] = []
+    function draw() {
+      if (!ctx || !canvas) return
+      const now = performance.now()
+      while (points.length && now - points[0].time > 350) points.shift()
+      ctx.clearRect(0,0,canvas.width,canvas.height)
+      ctx.lineCap = 'round'
+      ctx.shadowBlur = 12
+      ctx.shadowColor = '#6366f1'
+      for (let i=1; i<points.length; i++) {
+        const a = points[i-1], b = points[i]
+        ctx.globalAlpha = 1 - (now - a.time) / 350
+        ctx.strokeStyle = i % 2 ? '#a5b4fc' : '#8b5cf6'
+        ctx.lineWidth = 6 * ctx.globalAlpha
+        ctx.beginPath()
+        ctx.moveTo(a.x,a.y)
+        ctx.lineTo(b.x,b.y)
+        ctx.stroke()
       }
-    };
-
-    initCursor();
-
+      frame = points.length ? requestAnimationFrame(draw) : 0
+    }
+    const move = (event: PointerEvent) => {
+      points.push({x:event.clientX, y:event.clientY, time:performance.now()})
+      if (!frame) frame = requestAnimationFrame(draw)
+    }
+    window.addEventListener('resize',resize)
+    window.addEventListener('pointermove',move)
     return () => {
-      isCancelled = true;
-      cursorApp?.destroy?.();
-      cursorApp = null;
-      // Освобождаем WebGL-контекст вручную, если библиотека этого не делает
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      gl?.getExtension("WEBGL_lose_context")?.loseContext();
-    };
-  }, [canvasRef]);
+      window.removeEventListener('resize',resize)
+      window.removeEventListener('pointermove',move)
+      cancelAnimationFrame(frame)
+    }
+  },[ref])
 }

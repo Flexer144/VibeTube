@@ -136,6 +136,7 @@ export default function Upload() {
     setSelectedGenres([]);
     setThumbnailFile(null);
     setVideoFile(null);
+    setVideoDuration("");
     setCurrentStep(1);
     setProgress(0);
     setUploadSuccess(false);
@@ -143,12 +144,13 @@ export default function Upload() {
 
 // ================= ОСНОВНАЯ ЗАГРУЗКА =================
   const handleUpload = async () => {
-    if (!videoFile || !thumbnailFile || !title) {
+    if (!videoFile || !thumbnailFile || !title.trim()) {
       return triggerToast("Заполни все поля", 'error');
     }
 
     setLoading(true);
-    setProgress(10); 
+    setProgress(10);
+    let progressInterval: number | undefined;
 
     try {
       const { data: { user } } = await supabase.auth.getUser();
@@ -167,7 +169,7 @@ export default function Upload() {
       if (thumbError) throw thumbError;
       setProgress(52);
       
-      const progressInterval = setInterval(() => {
+      progressInterval = window.setInterval(() => {
         setProgress((prev) => (prev < 90 ? prev + 5 : prev));
       }, 500);
 
@@ -225,6 +227,7 @@ export default function Upload() {
       console.error("FULL ERROR:", err);
       return triggerToast(`Ошибка: ${err.message || "400 Bad Request"}`, 'error');
     } finally {
+      window.clearInterval(progressInterval);
       setLoading(false);
     }
   };
