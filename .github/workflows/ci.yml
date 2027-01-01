@@ -41,3 +41,29 @@ jobs:
         with:
           deno-version: v2.x
       - run: cd supabase/functions/vibetube-ai && deno check --frozen --node-modules-dir=none index.ts
+
+  local-supabase:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: VibeTube
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: VibeTube/package-lock.json
+      - run: npm ci --no-audit
+      - name: Start disposable Supabase
+        run: |
+          npm run db:start > "$RUNNER_TEMP/stack.log" 2>&1 || {
+            grep -Ei 'error|failed|fatal' "$RUNNER_TEMP/stack.log" | tail -15
+            exit 1
+          }
+      - run: node tests/stack.mjs
+      - if: always()
+        run: npm run db:stop
