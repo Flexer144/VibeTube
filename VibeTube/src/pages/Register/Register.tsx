@@ -53,7 +53,7 @@ export default function Register() {
       );
   };
 
-  // 2. Валидация Username (3-20, латиница, цифры, _)
+  // 2. Валидация Username (6-20, латиница, цифры, _)
   const validateUsername = (name: string) => {
     return String(name).match(/^[a-zA-Z0-9_]{6,20}$/);
   };

@@ -1,19 +1,9 @@
 import { supabase } from "./supabase";
 
-/** Достаёт путь файла внутри бакета из публичного URL Supabase Storage */
-export const extractStoragePath = (url: string | null | undefined, bucket: string) => {
-  if (!url) return null;
-  const marker = `/${bucket}/`;
-  const index = url.indexOf(marker);
-  if (index === -1) return null;
+import { mediaPath } from "./mediaPath";
 
-  try {
-    const path = url.slice(index + marker.length).split("?")[0];
-    return decodeURIComponent(path);
-  } catch {
-    return null;
-  }
-};
+export const extractStoragePath = (url: string | null | undefined, bucket: string) =>
+  mediaPath(url, bucket, import.meta.env.VITE_SUPABASE_URL);
 
 /**
  * Удаляет файлы видео и превью из Storage. Вызывать ПОСЛЕ удаления строки из БД:

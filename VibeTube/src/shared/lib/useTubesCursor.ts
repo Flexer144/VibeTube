@@ -1,8 +1,5 @@
 import { useEffect, type RefObject } from "react";
 
-// Версия зафиксирована: модуль грузится с CDN во время работы
-const TUBES_CURSOR_URL = "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js";
-
 type TubesCursorApp = { destroy?: () => void };
 type TubesCursorFactory = (canvas: HTMLCanvasElement, options: object) => TubesCursorApp;
 
@@ -25,7 +22,7 @@ export function useTubesCursor(canvasRef: RefObject<HTMLCanvasElement | null>) {
 
     const initCursor = async () => {
       try {
-        const module: { default: TubesCursorFactory } = await import(/* @vite-ignore */ TUBES_CURSOR_URL);
+        const module: { default: TubesCursorFactory } = await import("threejs-components/build/cursors/tubes1.min.js");
         if (isCancelled) return;
 
         cursorApp = module.default(canvas, {

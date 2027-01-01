@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.91.0"
+import { createClient } from "npm:@supabase/supabase-js@2.121.0"
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -6,8 +6,6 @@ const corsHeaders = {
 }
 
 // Ограничения, чтобы один пользователь не мог сжечь все кредиты OpenRouter
-const RATE_LIMIT_PER_MINUTE = 5
-const RATE_LIMIT_PER_DAY = 100
 const MAX_PROMPT_LENGTH = 1000
 const MAX_HISTORY_MESSAGES = 10
 const MAX_VIDEOS_IN_CONTEXT = 100
@@ -83,28 +81,15 @@ Deno.serve(async (req: Request) => {
 
     // 3. Лимит частоты (service role — таблица ai_requests закрыта для клиентов)
     const admin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '')
-    const now = Date.now()
-    const [{ count: perMinute }, { count: perDay }] = await Promise.all([
-      admin.from('ai_requests').select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id).gte('created_at', new Date(now - 60_000).toISOString()),
-      admin.from('ai_requests').select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id).gte('created_at', new Date(now - 86_400_000).toISOString()),
-    ])
-
-    if ((perMinute ?? 0) >= RATE_LIMIT_PER_MINUTE) {
-      return json({ error: 'Слишком много вопросов подряд — подождите минутку 🙂' }, 429)
+    const { data: quota, error: quotaError } = await admin.rpc('reserve_ai_request', { requester: user.id })
+    if (quotaError || !['minute', 'day', 'ok'].includes(quota)) {
+      return json({ error: 'Ассистент временно недоступен' }, 503)
     }
-    if ((perDay ?? 0) >= RATE_LIMIT_PER_DAY) {
-      return json({ error: 'Дневной лимит вопросов исчерпан — возвращайтесь завтра' }, 429)
-    }
-
-    await admin.from('ai_requests').insert({ user_id: user.id })
-    // Подчищаем старые записи этого пользователя, чтобы таблица не росла бесконечно
-    await admin.from('ai_requests').delete()
-      .eq('user_id', user.id).lt('created_at', new Date(now - 2 * 86_400_000).toISOString())
+    if (quota === 'minute') return json({ error: 'Слишком много вопросов подряд — подождите минутку 🙂' }, 429)
+    if (quota === 'day') return json({ error: 'Дневной лимит вопросов исчерпан — возвращайтесь завтра' }, 429)
 
     // 4. Контекст: свежие видео с укороченными описаниями
-    const { data: videos, error: dbError } = await admin
+    const { data: videos, error: dbError } = await authClient
       .from('video_search_view')
       .select('id, title, description, genre_names, author_username')
       .order('created_at', { ascending: false })
@@ -120,6 +105,7 @@ Deno.serve(async (req: Request) => {
     // 5. Запрос к модели: инструкция — отдельным системным сообщением, вопрос пользователя — отдельно
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
+      signal: AbortSignal.timeout(30000),
       headers: {
         'Authorization': `Bearer ${Deno.env.get('OPENROUTER_API_KEY')}`,
         'Content-Type': 'application/json',
@@ -138,15 +124,15 @@ Deno.serve(async (req: Request) => {
     const result = await response.json()
 
     if (!response.ok || result.error) {
-      console.error('OpenRouter error:', result.error ?? response.status)
+      console.error('OpenRouter error:', response.status)
       return json({ error: 'Нейросеть сейчас недоступна, попробуйте позже' }, 502)
     }
 
     const aiMessage = result.choices?.[0]?.message?.content || 'Не получилось сформулировать ответ, попробуйте переспросить.'
     return json({ text: aiMessage })
-  } catch (error) {
+  } catch {
     // Подробности — только в логах функции, клиенту не отдаём
-    console.error('vibetube-ai error:', error)
+    console.error('vibetube-ai request failed')
     return json({ error: 'Внутренняя ошибка ассистента' }, 500)
   }
 })
