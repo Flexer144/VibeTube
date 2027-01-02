@@ -577,3 +577,8 @@
   .profile-banner-wrapper .profile-header { display: grid; grid-template-columns: auto minmax(0,1fr); align-content: center; }
   .profile-header > .channel-subscribe { grid-column: 1/-1; justify-self: center; }
 }
+@media (max-width: 820px) {
+  .profile-container .carousel-controls { align-items: center; margin-bottom: 10px; }
+  .profile-container .section-title-carousel { font-size: 18px; }
+  .profile-container .carousel-btn { width: 40px; height: 40px; color: #ececff; background: #232334; }
+}
