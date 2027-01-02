@@ -148,7 +148,7 @@ export default function Header({
           <button
             className="mobile-search-toggle-btn"
             onClick={() => {
-              if (isSidebarExpanded && location.pathname === "/") toggleSidebar?.()
+              if (isSidebarExpanded) toggleSidebar?.()
               setIsMobileSearchOpen(true)
             }}
             aria-label="Поиск"

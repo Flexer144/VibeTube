@@ -268,3 +268,21 @@
   scrollbar-width: thin; /* Делает скролл тонким */
   scrollbar-color: rgba(99, 102, 241, 0.6) transparent; /* Ползунок и прозрачный фон */
 }
+@media (max-width: 1050px) {
+  .admin-container { margin: 0 10px; height: auto; }
+  .admin-container .admin-header { padding: 16px; align-items: stretch; flex-direction: column; gap: 12px; }
+  .admin-header h1 { font-size: 20px; }
+  .admin-search { width: 100%; }
+  .admin-container .admin-content { flex-direction: column; }
+  .admin-users-list { width: 100%; max-height: 31dvh; padding: 12px; flex: none; }
+  .admin-videos-panel { padding: 12px; overflow-wrap: anywhere; }
+  .admin-videos-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); }
+  .admin-username { overflow-wrap: anywhere; }
+  .admin-videos-grid { padding: 0; }
+  .admin-video-card { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  .admin-video-card .video-thumbnail { display: contents; }
+  .admin-video-card .video-thumbnail img { grid-column: 1/-1; height: auto; aspect-ratio: 16/9; border-radius: 12px; }
+  .admin-video-card .video-overlay { grid-area: 2/2; position: static; opacity: 1; background: none; backdrop-filter: none; }
+  .admin-video-card .delete-video-btn { min-height: 44px; padding: 10px; transform: none; }
+  .admin-video-card .delete-video-btn span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}

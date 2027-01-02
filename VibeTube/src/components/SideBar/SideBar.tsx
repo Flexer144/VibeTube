@@ -1,4 +1,4 @@
-import { Home, Compass, PlaySquare, ThumbsUp, History, ListVideo, Upload, LogOut, User as UserIcon } from "lucide-react";
+import { Shield, Home, Compass, PlaySquare, ThumbsUp, History, ListVideo, Upload, LogOut, User as UserIcon } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../app/providers/AuthProvider";
 import { useEffect, useState, type ReactNode } from "react";
@@ -90,6 +90,7 @@ export default function SideBar({
                     </Link>
                     <nav className="sidebar-nav">
                         <NavItem to="/upload" icon={<Upload size={22} />} label="Загрузить видео" />
+                        {profile?.role === "admin" && <NavItem to="/admin" icon={<Shield size={22} />} label="Панель администратора" />}
                         <NavItem to={myChannel} icon={<UserIcon size={22} />} label="Мой канал" />
                         <button type="button" className="nav-item logout-mobile" onClick={handleLogout}>
                             <LogOut size={22} />

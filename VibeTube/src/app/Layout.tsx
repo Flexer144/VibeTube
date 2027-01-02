@@ -1,3 +1,4 @@
+import "../styles/MobileLayout.css";
 import { useState, useEffect, lazy, Suspense, type CSSProperties } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../widgets/Header/Header";
@@ -11,15 +12,14 @@ const AIChat = lazy(() => import("../widgets/AiChatBot/AIChat"));
 export default function Layout() {
   const location = useLocation();
   // Реагирует на изменение ширины окна (раньше window.innerWidth читался один раз при рендере)
-  const isFeed = location.pathname === "/";
-  const isMobile = useMediaQuery(isFeed ? "(max-width: 820px)" : MOBILE_MEDIA_QUERY);
+  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
 
   const isWatchPage = location.pathname.startsWith("/video");
   const isUploadPage = location.pathname.startsWith("/upload");
 
   // На ПК меню развёрнуто, на телефоне и на странице видео — свёрнуто
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(() => !isMobile && !isWatchPage);
-  const drawerOpen = isFeed && isMobile && isSidebarExpanded;
+  const drawerOpen = isMobile && isSidebarExpanded;
 
   // При переходе на другую страницу (и при смене ширины) возвращаем меню в состояние по умолчанию.
   // Сравнение с прошлым ключом прямо во время рендера — рекомендуемый React-способ
@@ -50,7 +50,7 @@ export default function Layout() {
 
   return (
     <div
-      className={isFeed ? "app-container feed-layout" : "app-container"}
+      className="app-container"
       style={{ "--header-height": headerHeight } as CSSProperties}
     >
       <Header

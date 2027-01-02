@@ -4,5 +4,5 @@
 export const shouldShowGenres = (pathname: string) => pathname === "/";
 
 /** Ширина, начиная с которой считаем устройство мобильным */
-export const MOBILE_BREAKPOINT = 500;
+export const MOBILE_BREAKPOINT = 820;
 export const MOBILE_MEDIA_QUERY = `(max-width: ${MOBILE_BREAKPOINT}px)`;

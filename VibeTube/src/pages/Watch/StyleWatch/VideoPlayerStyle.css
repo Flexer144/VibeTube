@@ -382,3 +382,22 @@ video {
     border: 1px solid rgba(255,255,255,0.1);
   }
 }
+@media (max-width: 820px) {
+  .video-player-root .yt-controls-wrapper { padding: 0 8px 6px; }
+  .yt-controls-bottom :is(.yt-controls-left,.yt-controls-right) { gap: 3px; }
+  .yt-controls-bottom button.yt-control-pill { width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .yt-controls-bottom .yt-time-pill { white-space: nowrap; padding: 6px; font-size: 12px; }
+  .yt-controls-wrapper .yt-scrubber { margin-inline: 0; }
+  .yt-settings-container .yt-settings-menu {
+    bottom: 44px;
+    right: 0;
+    max-height: min(46dvh, calc(56vw - 72px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 1;
+  }
+  .yt-settings-menu .speed-item { min-height: 40px; }
+}
+@media (max-width: 360px) {
+  .yt-controls-bottom .yt-time-pill { padding: 4px; font-size: 11px; }
+}

@@ -254,9 +254,10 @@ export default function VideoPlayer({ url, thumbnailUrl, onAutoplayNext }: Props
 
   return (
     <div 
-      className={`video-player-root ${isFullscreen ? "is-fullscreen" : ""} ${!controlsVisible ? "hide-controls" : ""}`} 
+      className={`video-player-root ${isFullscreen ? "is-fullscreen" : ""} ${!controlsVisible && isPlaying && !showSettings ? "hide-controls" : ""}`}
       ref={playerRef}
       onMouseMove={resetIdleTimer}
+      onTouchStart={resetIdleTimer}
       onMouseLeave={() => {
         clearTimeout(idleTimeout.current);
         idleTimeout.current = setTimeout(() => setControlsVisible(false), 1000);
@@ -264,6 +265,7 @@ export default function VideoPlayer({ url, thumbnailUrl, onAutoplayNext }: Props
     >
       {/* Добавили poster и preload="metadata" */}
       <video 
+        playsInline
         autoPlay={true} 
         ref={videoRef} 
         onLoadedMetadata={handleLoadedMetadata}
@@ -304,6 +306,7 @@ export default function VideoPlayer({ url, thumbnailUrl, onAutoplayNext }: Props
         <input 
           type="range" 
           className="yt-scrubber" 
+          aria-label="Позиция воспроизведения"
           min="0" 
           max="100" 
           step="0.1" 

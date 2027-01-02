@@ -485,3 +485,12 @@ button.comments-mobile-teaser {
   font-size: 13px;
   color: #ff6b6b;
 }
+
+@media (max-width: 500px) {
+  .comments-section-wrapper .comments-mobile-overlay { z-index: 12001; }
+  .modal-open .comments-main-container { height: 75dvh; z-index: 12002; padding-bottom: env(safe-area-inset-bottom); }
+  .comments-main-container .comment-actions-row { flex-wrap: wrap; gap: 6px; }
+  .comments-main-container :is(.comment-input-wrapper,.comment-content-container) { min-width: 0; overflow-wrap: anywhere; }
+  .comments-main-container :is(.comment-cancel-btn,.comment-submit-btn) { padding: 9px 10px; }
+  .comments-main-container .modal-close-btn { min-width: 44px; min-height: 44px; }
+}

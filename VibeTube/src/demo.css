@@ -21,3 +21,10 @@ body:has(.demo){margin:0}
 .demo form{box-sizing:border-box;width:100%;margin-top:24px}
 .demo p{overflow-wrap:anywhere}
 @media(max-width:550px){.demo strong{font-size:25px}.demo section{padding-top:12px}.demo h1{font-size:24px}.demo label{padding:7px;gap:5px}}
+
+@media (max-width: 550px) {
+  .demo header { flex-wrap: wrap; gap: 8px; padding-top: calc(10px + env(safe-area-inset-top)); }
+  .demo header label { order: 1; width: 100%; padding: 10px 14px; }
+  .demo section { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .demo .row { gap: 8px; }
+}

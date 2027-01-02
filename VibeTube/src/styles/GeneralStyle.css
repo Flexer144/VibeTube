@@ -291,3 +291,12 @@ html::selection { color: white; background-color: rgb(99, 101, 241); }
   --pu-text-muted: #a1a1aa;
   --pu-radius: 10px;
 }
+
+@media (max-width: 820px) {
+  .auth-page:has(.auth-card) {
+    min-height: 100dvh;
+    padding-block: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-bottom));
+  }
+  .auth-page .auth-field input { font-size: 16px; }
+  .auth-page .auth-footer a { color: #c8caff; }
+}
