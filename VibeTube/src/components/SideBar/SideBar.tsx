@@ -31,8 +31,9 @@ function NavItem({ to, active, icon, label, className = "" }: {
 }
 
 export default function SideBar({
-    isExpanded,
+    isExpanded, onNavigate,
 }: {
+    onNavigate?: () => void,
     isExpanded: boolean,
 }) {
     const location = useLocation();
@@ -75,6 +76,9 @@ export default function SideBar({
             ${isExpanded ? 'expanded' : 'collapsed'}
             ${isWatchPage ? 'overlay-mode' : 'standard-mode'}`}
             aria-label="Основное меню"
+            onClick={event => {
+                if (event.target instanceof Element && event.target.closest("a")) onNavigate?.()
+            }}
         >
 
             {/* Блок профиля для мобильных устройств (скрыт на ПК через CSS) */}
