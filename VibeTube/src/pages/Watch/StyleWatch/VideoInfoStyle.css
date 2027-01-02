@@ -222,3 +222,19 @@ a.author-details {
   text-decoration: none;
   color: inherit;
 }
+
+@media (max-width: 1000px) {
+  .watch-info-wrapper { overflow-wrap: anywhere; }
+  .video-primary-row .author-and-subscribe { flex-wrap: wrap; gap: 12px; }
+  .author-and-subscribe .author-details { padding: 0; min-width: 0; }
+  .author-details .author-avatar { flex-shrink: 0; }
+  .author-and-subscribe .action-wrapper { align-items: center; flex-wrap: wrap; gap: 10px; }
+  .action-wrapper .actions-right-bar { width: auto; margin: 0; padding: 0; }
+  .video-description-box .desc-stats { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .video-info-wrapper .video-main-title { display: block; font-size: 17px; }
+  .author-and-subscribe .action-wrapper { width: 100%; justify-content: space-between; }
+  .action-wrapper .action-btn { padding: 0 11px; }
+  .video-info-wrapper .video-primary-row { margin-bottom: 12px; }
+}

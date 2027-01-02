@@ -256,7 +256,7 @@ export default function Profile() {
           </div>
 
           {!isOwnProfile && (
-            <div style={{ width: "160px" }}>
+            <div className="channel-subscribe">
               <SubscribeButton 
                 isSubscribed={isSubscribed} 
                 onClick={handleToggleSubscribe} 

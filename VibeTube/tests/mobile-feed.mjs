@@ -1,3 +1,4 @@
+import { pages } from './mobile-pages.mjs'
 import { chromium, webkit, devices } from 'playwright'
 import assert from 'node:assert/strict'
 import { createServer } from 'vite'
@@ -43,10 +44,23 @@ const videos = ['spiral', 'circular', 'square'].map((name, i) => ({
   genre_names: [genres[i].name, 'Графика'],
 }))
 
-async function signIn(p) {
+async function signIn(p, admin = false) {
   await p.route('http://127.0.0.1:54321/**', (route) => {
     const url = new URL(route.request().url())
     const table = url.pathname.split('/').pop()
+    const profile = {
+      id: user.id,
+      username: 'StudioMotion',
+      avatar_url: null,
+      role: admin ? 'admin' : 'user',
+    }
+    const clips = videos.map((v) => ({
+      ...v,
+      author_id: '00000000-0000-4000-8000-000000000002',
+      profiles: profile,
+      description: 'Описание ролика',
+      video_genres: [],
+    }))
     const result = {
       token: {
         user,
@@ -55,10 +69,12 @@ async function signIn(p) {
         expires_in: 3600,
         token_type: 'bearer',
       },
-      profiles: { id: user.id, username: 'studio', avatar_url: null, role: 'user' },
+      profiles: url.searchParams.get('select')?.includes('role') ? profile : [profile],
       user,
       genres,
-      videos,
+      watch_history: [{ video_id: '1' }, { video_id: '2' }],
+      likes: url.searchParams.get('select') === 'video_id' ? [{ video_id: '3' }] : [],
+      videos: url.searchParams.get('id')?.startsWith('eq.') ? clips.slice(0, 1) : clips,
       video_search_view: url.searchParams.has('genre_ids') ? videos.slice(0, 1) : videos,
     }
     return route.fulfill({ json: result[table] ?? [] })
@@ -80,6 +96,7 @@ try {
       engine === chromium && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
     )
     try {
+      await pages(browser, origin, signIn, user.id, widths)
       const p = await browser.newPage({
         viewport: { width: 390, height: 844 },
         hasTouch: true,
