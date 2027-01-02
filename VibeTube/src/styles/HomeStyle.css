@@ -70,3 +70,151 @@
   color: #aaa;
   line-height: 1.4;
 }
+
+/* The feed also loads from a saved session, without the login page's CSS reset. */
+body:has(.feed-layout) { margin: 0; }
+.feed-layout, .feed-layout *, .feed-layout *::before, .feed-layout *::after { box-sizing: border-box; }
+.feed-layout .logo-text { margin: 0; }
+.home-page .video-card, .home-page .video-text-content { min-width: 0; }
+.home-page .video-title { overflow-wrap: anywhere; }
+.home-page .author-name, .home-page .genre-tag {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-page .avatar-fallback { font-size: 14px; }
+.feed-layout .mobile-avatar, .feed-layout .header-avatar { font-size: 15px; }
+.feed-layout .sub-avatar { font-size: 11px; }
+
+@media (max-width: 1180px) {
+  .home-page .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .home-page .video-card:hover .video-card-inner { transform: none; }
+  .home-page .ambient-glow { display: none; }
+  .home-page .video-info-container { gap: 10px; margin-top: 10px; }
+  .home-page .video-title { font-size: 16px; line-height: 1.3; margin-bottom: 4px; }
+  .home-page .video-meta-row { font-size: 13px; line-height: 1.45; color: #b7b7bf; }
+  .home-page .video-genres-list { margin-top: 6px; gap: 5px; }
+  .home-page .genre-tag { font-size: 12px; }
+  .feed-layout .search-input, .feed-layout .header-center { min-width: 0; }
+}
+
+@media (max-width: 820px) {
+  .feed-layout {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --left: env(safe-area-inset-left, 0px);
+    --right: env(safe-area-inset-right, 0px);
+    --bottom: env(safe-area-inset-bottom, 0px);
+    --toolbar: calc(56px + var(--safe-top));
+  }
+  .feed-layout .header-wrapper { padding-top: var(--safe-top); }
+  .feed-layout .header-top-bar {
+    height: 56px;
+    padding: 0 calc(60px + var(--right)) 0 calc(6px + var(--left));
+  }
+  .feed-layout .header-left, .feed-layout .header-right { flex: none; min-width: 0; gap: 6px; }
+  .feed-layout .logo-text { font-size: 31px; }
+  .feed-layout .menu-burger-btn, .feed-layout .mobile-search-toggle-btn,
+  .feed-layout .search-form button { min-width: 44px; min-height: 44px; justify-content: center; }
+  .feed-layout .header-bottom-bar { padding: 0; }
+  .feed-layout .genres-container { mask-image: none; -webkit-mask-image: none; }
+  .feed-layout .header-wrapper .header-genres-scroll {
+    gap: 8px;
+    padding: 0 calc(12px + var(--right)) 8px calc(12px + var(--left));
+    opacity: 1;
+    overscroll-behavior-x: contain;
+  }
+  .feed-layout .genre-chip {
+    margin: 0;
+    flex: none;
+    min-height: 40px;
+    max-width: 75vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .feed-layout .header-center { margin: 0 12px; }
+  .feed-layout .search-input { font-size: 16px; padding: 8px 10px; }
+  .feed-layout .search-wrapper { min-width: 0; }
+  .feed-layout .search-dropdown {
+    max-height: 50dvh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+  .feed-layout .search-suggestion svg { flex: none; }
+  .feed-layout .mobile-search-overlay { padding: 0 calc(10px + var(--right)) 0 calc(10px + var(--left)); }
+  .feed-layout .header-wrapper:has(.mobile-search-overlay) { z-index: 12000; }
+
+  /* Keep the drawer out of the flex row even when sidebar styles load last. */
+  .feed-layout .side-bar.standard-mode {
+    position: fixed;
+    left: 0;
+    top: var(--toolbar);
+    height: calc(100vh - var(--toolbar));
+    height: calc(100dvh - var(--toolbar));
+    width: min(300px, 85vw);
+    padding: 14px 12px calc(18px + var(--bottom)) calc(12px + var(--left));
+    background: #121214;
+    z-index: 10002;
+    overscroll-behavior: contain;
+  }
+  .feed-layout .side-bar.standard-mode.collapsed { visibility: hidden; transform: translateX(-100%); }
+  .feed-layout .side-bar.standard-mode.expanded { transform: none; }
+  .feed-layout .sidebar-mobile-overlay.active {
+    display: block;
+    top: var(--toolbar);
+    z-index: 10001;
+    background: rgb(0 0 0 / 62%);
+  }
+  .feed-layout .side-bar .nav-item { min-height: 44px; }
+  .feed-layout .mobile-username { min-width: 0; overflow-wrap: anywhere; }
+  .feed-layout .home-page { padding: 0 var(--right) calc(16px + var(--bottom)) var(--left); }
+  .feed-layout .video-card { width: 100%; }
+  .feed-layout .video-info-container { padding: 0 4px; }
+  .feed-layout .video-card-author-link:first-child:has(.author-avatar) { align-self: flex-start; }
+
+  /* Reserve the right end of the toolbar for chat instead of covering videos. */
+  .feed-layout .ai-chat-wrapper {
+    z-index: 11000;
+    top: calc(6px + var(--safe-top));
+    right: calc(10px + var(--right));
+    left: auto;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+  }
+  .feed-layout .ai-chat-toggle-container {
+    width: 44px; height: 44px; right: 0; bottom: 0;
+    transform: none;
+  }
+  .feed-layout .ai-chat-window {
+    position: fixed;
+    right: calc(10px + var(--right));
+    bottom: calc(10px + var(--bottom));
+    width: min(420px, calc(100% - 20px - var(--left) - var(--right)));
+    max-height: calc(100dvh - var(--toolbar) - var(--bottom) - 20px);
+    visibility: hidden;
+  }
+  .feed-layout .ai-chat-window.open { visibility: visible; }
+  .feed-layout:has(.sidebar-mobile-overlay.active) .ai-chat-wrapper { visibility: hidden; }
+}
+
+@media (max-width: 599px) {
+  .home-page .video-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .feed-layout .header-center { display: none; }
+  .feed-layout .mobile-search-toggle-btn, .feed-layout .mobile-search-overlay,
+  .feed-layout .search-back-inside-btn { display: flex; align-items: center; }
+  .feed-layout .mobile-search-toggle-btn { border: 0; background: transparent; }
+  .feed-layout .mobile-search-overlay { position: absolute; inset: 0; background: #101010; z-index: 1; }
+  .feed-layout .header-right .mobile-hidden { display: none; }
+  .feed-layout .mobile-profile-section { display: block; }
+  .feed-layout .home-page { margin-inline: 12px; }
+  .feed-layout .thumbnail-wrapper { border-radius: 12px !important; }
+  .feed-layout .video-info-container { padding: 0 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .video-card { animation: none; opacity: 1; }
+}

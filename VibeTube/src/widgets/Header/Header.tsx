@@ -147,7 +147,10 @@ export default function Header({
         <div className="header-right">
           <button
             className="mobile-search-toggle-btn"
-            onClick={() => setIsMobileSearchOpen(true)}
+            onClick={() => {
+              if (isSidebarExpanded && location.pathname === "/") toggleSidebar?.()
+              setIsMobileSearchOpen(true)
+            }}
             aria-label="Поиск"
             title="Поиск"
           >
@@ -238,6 +241,7 @@ export default function Header({
             >
               <button 
                 className={`genre-chip ${!currentGenreId ? 'active' : ''}`}
+                aria-pressed={!currentGenreId}
                 onClick={() => handleGenreChange(null)}
               >
                 Все
@@ -246,6 +250,7 @@ export default function Header({
                 <button 
                   key={g.id}
                   className={`genre-chip ${currentGenreId === g.id ? 'active' : ''}`}
+                  aria-pressed={currentGenreId === g.id}
                   onClick={() => handleGenreChange(g.id)}
                 >
                   {g.name}

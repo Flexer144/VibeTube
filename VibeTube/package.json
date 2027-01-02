@@ -12,7 +12,8 @@
     "test": "node --test tests/*.test.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "db:start": "sh local/start.sh",
-    "db:stop": "supabase stop --workdir .local-stack"
+    "db:stop": "supabase stop --workdir .local-stack",
+    "test:mobile": "node tests/mobile-feed.mjs"
   },
   "dependencies": {
     "@fontsource/staatliches": "^6.0.2",

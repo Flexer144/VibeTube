@@ -109,6 +109,8 @@ export default function Search({
         )}
         <input
           type="text"
+          aria-label="Поиск видео"
+          enterKeyHint="search"
           placeholder="Введите запрос..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -119,7 +121,7 @@ export default function Search({
           ref={inputRef}
         />
 
-        <button type="submit" className="search-button">
+        <button type="submit" className="search-button" aria-label="Найти">
           <SearchIcon size={24} color="#fff" />
         </button>
       </form>

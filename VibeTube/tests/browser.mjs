@@ -63,6 +63,18 @@ async function flows() {
   const {p:author,password,username:creator} = await signup()
   await upload(author)
   const {p,username} = await signup()
+  const preview = p.locator('.home-page .thumbnail-wrapper').first()
+  await preview.waitFor()
+  for (const width of [320, 390]) {
+    await p.setViewportSize({width, height:844})
+    await p.locator('.side-bar').waitFor({state:'hidden'})
+    await p.waitForFunction(() => document.querySelector('.home-page .thumbnail-wrapper')?.getBoundingClientRect().width >= innerWidth - 40)
+    const box = await preview.boundingBox()
+    assert.ok(box.width >= width - 40 && box.x >= 0 && box.x + box.width <= width)
+    assert.ok(Math.abs(box.width * 9/16 - box.height) < 1)
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  }
+  await p.setViewportSize({width:1440, height:940})
   await p.locator('.search-input').first().fill('Motion')
   await p.locator('.search-input').first().press('Enter')
   await p.locator('.search-card-link').first().click()

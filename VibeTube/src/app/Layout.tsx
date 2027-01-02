@@ -11,13 +11,15 @@ const AIChat = lazy(() => import("../widgets/AiChatBot/AIChat"));
 export default function Layout() {
   const location = useLocation();
   // Реагирует на изменение ширины окна (раньше window.innerWidth читался один раз при рендере)
-  const isMobile = useMediaQuery(MOBILE_MEDIA_QUERY);
+  const isFeed = location.pathname === "/";
+  const isMobile = useMediaQuery(isFeed ? "(max-width: 820px)" : MOBILE_MEDIA_QUERY);
 
   const isWatchPage = location.pathname.startsWith("/video");
   const isUploadPage = location.pathname.startsWith("/upload");
 
   // На ПК меню развёрнуто, на телефоне и на странице видео — свёрнуто
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(() => !isMobile && !isWatchPage);
+  const drawerOpen = isFeed && isMobile && isSidebarExpanded;
 
   // При переходе на другую страницу (и при смене ширины) возвращаем меню в состояние по умолчанию.
   // Сравнение с прошлым ключом прямо во время рендера — рекомендуемый React-способ
@@ -35,11 +37,20 @@ export default function Layout() {
     return () => { document.body.style.overflow = ''; };
   }, [isMobile, isSidebarExpanded]);
 
+  useEffect(() => {
+    if (!drawerOpen) return
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsSidebarExpanded(false)
+    }
+    document.addEventListener("keydown", dismiss)
+    return () => document.removeEventListener("keydown", dismiss)
+  }, [drawerOpen])
+
   const headerHeight = shouldShowGenres(location.pathname) ? "120px" : "66px";
 
   return (
     <div
-      className="app-container"
+      className={isFeed ? "app-container feed-layout" : "app-container"}
       style={{ "--header-height": headerHeight } as CSSProperties}
     >
       <Header
@@ -57,9 +68,12 @@ export default function Layout() {
           onClick={() => setIsSidebarExpanded(false)}
         />
 
-        <SideBar isExpanded={isSidebarExpanded} />
+        <SideBar isExpanded={isSidebarExpanded}
+          onNavigate={drawerOpen ? () => setIsSidebarExpanded(false) : undefined}
+        />
 
         <main
+          inert={drawerOpen}
           style={{
             flex: 1,
             minWidth: 0,

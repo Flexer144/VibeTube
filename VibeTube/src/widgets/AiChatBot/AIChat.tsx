@@ -129,6 +129,15 @@ export default function AIChat() {
       
       <div 
         className={`ai-chat-toggle-container ${isOpen ? 'hidden' : ''}`}
+        role="button"
+        aria-label="Открыть VibeTube AI"
+        tabIndex={isOpen ? -1 : 0}
+        onKeyDown={e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            setIsOpen(true)
+          }
+        }}
         onClick={() => setIsOpen(true)}
       >
         <div id="liquid-metal" ref={liquidMetalRef}>
@@ -138,13 +147,13 @@ export default function AIChat() {
         </div>
       </div>
 
-      <div className={`ai-chat-window ${isOpen ? 'open' : ''}`}>
+      <div inert={!isOpen} className={`ai-chat-window ${isOpen ? 'open' : ''}`}>
         <div className="ai-chat-header">
           <div className="ai-chat-title">
             <Bot size={20} />
             <span>VibeTube AI</span>
           </div>
-          <button onClick={() => setIsOpen(false)} className="ai-close-btn">
+          <button onClick={() => setIsOpen(false)} className="ai-close-btn" aria-label="Закрыть чат">
             <X size={20} />
           </button>
         </div>
